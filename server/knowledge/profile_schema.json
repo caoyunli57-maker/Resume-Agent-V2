@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume-Agent Personal Knowledge Base",
+  "type": "object",
+  "sectionSchemas": {
+    "basic": {
+      "type": "object",
+      "required": ["name", "phone", "email", "github", "blog", "location"],
+      "properties": {
+        "name": {"type": "string"}, "phone": {"type": "string"},
+        "email": {"type": "string"}, "github": {"type": "string"},
+        "blog": {"type": "string"}, "location": {"type": "string"},
+        "gender": {"type": "string"}, "age": {"type": "integer"},
+        "identity_document_type": {"type": "string"}, "phone_type": {"type": "string"},
+        "identity_document_number": {"type": "string"},
+        "household_registration": {"type": "string"}, "nationality": {"type": "string"},
+        "birth_date": {"type": "string"}, "native_place": {"type": "string"},
+        "political_status": {"type": "string"}, "ethnicity": {"type": "string"},
+        "marital_status": {"type": "string"},
+        "first_degree": {"type": "string"}, "highest_degree": {"type": "string"},
+        "undergraduate_school": {"type": "string"},
+        "graduation_date": {"type": "string"},
+        "latest_graduate_school_type": {"type": "string"},
+        "hobbies": {"type": "string"},
+        "self_evaluation": {"type": "string"},
+        "languages": {"type": "string"},
+        "job_intention": {"type": "string"},
+        "expected_monthly_salary": {"type": "string"},
+        "expected_annual_salary": {"type": "string"}
+      }
+    },
+    "education": {
+      "type": "object", "required": ["education"],
+      "properties": {"education": {"type": "array", "items": {"$ref": "#/$defs/education"}}}
+    },
+    "projects": {
+      "type": "object", "required": ["projects"],
+      "properties": {"projects": {"type": "array", "items": {"$ref": "#/$defs/project"}}}
+    },
+    "experience": {
+      "type": "object", "required": ["experience"],
+      "properties": {"experience": {"type": "array", "items": {"$ref": "#/$defs/experience"}}}
+    },
+    "skills": {
+      "type": "object", "required": ["skills"],
+      "properties": {"skills": {"type": "array", "items": {"$ref": "#/$defs/skill"}}}
+    },
+    "certificates": {
+      "type": "object", "required": ["certificates", "awards"],
+      "properties": {
+        "certificates": {"type": "array", "items": {"$ref": "#/$defs/certificate"}},
+        "awards": {"type": "array", "items": {"$ref": "#/$defs/award"}}
+      }
+    },
+    "research": {
+      "type": "object", "required": ["papers", "research", "patents"],
+      "properties": {
+        "papers": {"type": "array", "items": {"type": "object"}},
+        "research": {"type": "array", "items": {"type": "object"}},
+        "patents": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "preferences": {
+      "type": "object", "required": ["target_roles", "locations"],
+      "properties": {
+        "target_roles": {"type": "array", "items": {"type": "string"}},
+        "locations": {"type": "array", "items": {"type": "string"}},
+        "industry": {"type": "string"}, "business_trip": {"type": "string"},
+        "overtime": {"type": "string"}, "availability": {"type": "string"},
+        "salary": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "education": {
+      "type": "object", "required": ["school", "major", "degree", "start", "end"],
+      "properties": {
+        "city": {"type": "string"}, "school": {"type": "string"}, "college": {"type": "string"},
+        "major": {"type": "string"}, "degree": {"type": "string"},
+        "start": {"type": "string"}, "end": {"type": "string"},
+        "education_level": {"type": "string"}, "academic_degree": {"type": "string"},
+        "study_mode": {"type": "string"},
+        "major_category": {"type": "string"}, "subject_category": {"type": "string"},
+        "courses": {"type": "array", "items": {"type": "string"}},
+        "description": {"type": "string"}
+      }
+    },
+    "project": {
+      "type": "object", "required": ["id", "name", "role", "tech_stack", "description", "keywords"],
+      "properties": {
+        "id": {"type": "string"}, "name": {"type": "string"}, "role": {"type": "string"},
+        "start": {"type": "string"}, "end": {"type": "string"},
+        "tech_stack": {"type": "array", "items": {"type": "string"}},
+        "description": {"type": "string"}, "keywords": {"type": "array", "items": {"type": "string"}},
+        "achievements": {"type": "string"},
+        "responsibilities": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "experience": {
+      "type": "object", "required": ["company", "position", "start", "end", "description"],
+      "properties": {
+        "company": {"type": "string"}, "position": {"type": "string"},
+        "department": {"type": "string"}, "start": {"type": "string"},
+        "end": {"type": "string"}, "description": {"type": "string"}
+      }
+    },
+    "skill": {
+      "type": "object", "required": ["name", "level", "category"],
+      "properties": {"name": {"type": "string"}, "level": {"type": "string"}, "category": {"type": "string"}}
+    },
+    "certificate": {
+      "type": "object", "required": ["name", "date", "note"],
+      "properties": {"name": {"type": "string"}, "date": {"type": "string"}, "note": {"type": "string"}, "type": {"type": "string"}}
+    },
+    "award": {
+      "type": "object", "required": ["name", "date", "note"],
+      "properties": {"name": {"type": "string"}, "date": {"type": "string"}, "note": {"type": "string"}, "level": {"type": "string"}}
+    }
+  }
+}

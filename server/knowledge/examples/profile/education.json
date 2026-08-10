@@ -1,0 +1,37 @@
+{
+  "education": [
+    {
+      "city": "示例市",
+      "school": "Example Graduate University",
+      "college": "计算机学院",
+      "major": "计算机技术",
+      "degree": "硕士",
+      "education_level": "硕士研究生",
+      "academic_degree": "工学硕士",
+      "study_mode": "全日制",
+      "major_category": "计算机类",
+      "subject_category": "工学",
+      "start": "2023.09",
+      "end": "2026.06",
+      "courses": ["软件工程", "机器学习"],
+      "description": "演示用研究生教育经历。"
+    },
+    {
+      "city": "示例市",
+      "school": "Example University",
+      "college": "信息学院",
+      "major": "软件工程",
+      "degree": "本科",
+      "education_level": "本科",
+      "academic_degree": "工学学士",
+      "study_mode": "全日制",
+      "major_category": "计算机类",
+      "subject_category": "工学",
+      "start": "2019.09",
+      "end": "2023.06",
+      "courses": ["数据结构", "操作系统"],
+      "description": "演示用本科教育经历。"
+    }
+  ]
+}
+

@@ -1,0 +1,47 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secrets*
+
+# Dependencies and virtual environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+release-*/
+*.exe
+*.tsbuildinfo
+
+# Runtime and browser data
+browser-data/
+debug/
+logs/
+*.log
+application-report.json
+application-checkpoint.json
+final-demo-report.json
+
+# Private knowledge base and application history
+server/knowledge/resume.json
+server/knowledge/profile.json
+server/knowledge/job_profiles.json
+server/knowledge/profile/
+server/application/application.json
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+

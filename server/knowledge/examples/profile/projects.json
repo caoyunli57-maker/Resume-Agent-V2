@@ -1,0 +1,9 @@
+{
+  "projects": [
+    {"id":"demo_1","name":"Form Automation Demo","role":"Developer","start":"2025.01","end":"2025.06","tech_stack":["TypeScript","Playwright"],"description":"虚构的表单自动化演示项目。","keywords":["automation"],"achievements":"完成稳定定位和填写验证。","responsibilities":["表单扫描","自动化测试"]},
+    {"id":"demo_2","name":"Local AI Service Demo","role":"Developer","start":"2024.08","end":"2024.12","tech_stack":["Python","FastAPI"],"description":"虚构的本地推理服务演示项目。","keywords":["AI","API"],"achievements":"完成结构化接口。","responsibilities":["接口开发","测试"]},
+    {"id":"demo_3","name":"Desktop Console Demo","role":"Developer","start":"2024.03","end":"2024.07","tech_stack":["React","Electron"],"description":"虚构的桌面控制台演示项目。","keywords":["desktop"],"achievements":"完成状态展示。","responsibilities":["界面开发"]},
+    {"id":"demo_4","name":"Data Pipeline Demo","role":"Developer","start":"2023.10","end":"2024.02","tech_stack":["Python","SQLite"],"description":"虚构的数据处理演示项目。","keywords":["data"],"achievements":"完成数据验证。","responsibilities":["数据处理"]}
+  ]
+}
+

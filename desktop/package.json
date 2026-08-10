@@ -1,0 +1,83 @@
+{
+  "name": "resume-agent-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Resume-Agent Windows desktop application",
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && npm run electron:build && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "electron:build": "esbuild electron/main.ts --bundle --platform=node --format=esm --external:electron --outfile=dist-electron/main.js && esbuild electron/preload.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist-electron/preload.cjs",
+    "build": "tsc -b && vite build && npm run electron:build",
+    "test": "vitest run",
+    "package:win": "npm run build && electron-builder --win portable"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.8",
+    "@types/react-dom": "^19.0.3",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "^37.2.6",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0",
+    "vitest": "^3.0.6",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.resumeagent.v2",
+    "productName": "RM-V2",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../client/src",
+        "to": "client/src"
+      },
+      {
+        "from": "../client/package.json",
+        "to": "client/package.json"
+      },
+      {
+        "from": "../client/.env.example",
+        "to": "client/.env.example"
+      },
+      {
+        "from": "../client/node_modules",
+        "to": "client/node_modules",
+        "filter": [
+          "**/*",
+          "!playwright/.local-browsers/**/*",
+          "!playwright-core/.local-browsers/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "portable": {
+      "artifactName": "RM-V2.exe"
+    }
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-winstaller": true,
+    "esbuild": true
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "resume-agent-client",
+  "version": "0.1.0",
+  "description": "Resume-Agent Windows browser automation client",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx src/main.ts",
+    "doctor": "tsx src/doctor.ts",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "test": "tsx src/interactive-input.test.ts && tsx src/api/server-client.test.ts && tsx src/api/deepseek-fill-plan.test.ts && tsx src/agent-loop/choice-decision-client.test.ts && tsx src/browser/page-parser-repeat.test.ts && tsx src/browser/fill/fill-policy.test.ts && tsx src/browser/fill/fill-executor.test.ts && tsx src/browser/fill/compliance-radio.test.ts && tsx src/browser/fill/fill-verifier.test.ts && tsx src/browser/fill/dropdown-handler.test.ts && tsx src/browser/fill/combobox-handler.test.ts && tsx src/browser/fill/file-upload-handler.test.ts && tsx src/browser/fill/rich-text-handler.test.ts && tsx src/browser/fill/date-handler.test.ts && tsx src/browser/fill/date-segment-handler.test.ts && tsx src/browser/fill/repeat-group-handler.test.ts && tsx src/browser/fill/resume-array.test.ts && tsx src/browser/auth-detector.test.ts && tsx src/application/application-manager.test.ts && tsx src/profile/profile-client.test.ts && tsx src/report/final-demo-report.test.ts",
+    "test:e2e": "tsx src/e2e/recruitment-dryrun.e2e.ts",
+    "test:e2e:mock": "tsx src/e2e/fill-workflow.e2e.ts",
+    "test:e2e:array": "tsx src/e2e/resume-array.e2e.ts",
+    "test:e2e:combobox": "tsx src/e2e/resume-array.e2e.ts",
+    "test:e2e:file": "tsx src/e2e/file-upload-phase8.e2e.ts",
+    "test:e2e:rich-text": "tsx src/e2e/rich-text.e2e.ts",
+    "test:e2e:inovance": "tsx src/e2e/inovance-dryrun.e2e.ts"
+  },
+  "keywords": [
+    "playwright",
+    "browser-automation",
+    "resume-agent"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "playwright": "^1.62.1",
+    "tsx": "^4.23.7",
+    "typescript": "^7.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2"
+  }
+}
